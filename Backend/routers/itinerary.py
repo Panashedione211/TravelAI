@@ -38,7 +38,10 @@ def generate(
     db.commit()
 
     # index the destination in Azure AI Search so Foundry has grounding context
-    index_destination(trip.destination)
+    try:
+        index_destination(trip.destination)
+    except Exception as e:
+        print(f"[Search] skipping - {str(e)}")
 
     # call Foundry (or mock) to get the itinerary
     try:
